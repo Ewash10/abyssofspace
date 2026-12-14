@@ -21,7 +21,7 @@ body {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 18px;
   line-height: 1.5;
-  background: #04050d url("../../images/space.jpg") center / cover fixed;
+  background: #04050d url("../images/space.jpg") center / cover fixed;
 }
 
 #journey {
