@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abyss of Space: Solar System Edition</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Stars in the background (drawn by main.js) -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <!-- Trip computer: a thin bar that stays at the top while you scroll -->
+  <aside id="hud">
+    <strong class="hud-title">Trip Computer <span id="hud-star">&#9733;</span></strong>
+    <span>From the Sun: <strong id="hud-dist">0</strong> million km</span>
+    <span>Sunlight takes: <strong id="hud-light">0 sec</strong></span>
+    <span>Nearest: <strong id="hud-near">The Sun</strong></span>
+    <span>Secrets: <strong id="hud-found">0</strong> / <span id="hud-total">0</span></span>
+  </aside>
+
+  <main id="journey">
+
+    <!-- Intro -->
+    <div id="title-box">
+      <h1>Welcome to the Abyss of Space</h1>
+      <p>Solar System Edition</p>
+      <p>Scroll <span class="highlight">down</span>. Keep looking.</p>
+      <p class="small">12 secrets are hidden. Hover, click, scroll, and look for a star.</p>
+    </div>
+
+    <div id="scale-note">
+      The distances between planets are to scale. The planets are not. At real size, Earth would be too small to see.
+      The emptiness is the point: sunlight takes 8 minutes to reach Earth and over 5 hours to reach Pluto.
+    </div>
+
+    <!-- Planets (--d is the distance from the Sun in million km) -->
+    <section class="stop left sun" data-name="The Sun" style="--d:0">
+      <div class="slot" style="--size:560"><div class="planet sun-body"></div></div>
+      <div class="info">
+        <h2>The Sun</h2>
+        <p class="dist">0 km</p>
+        <p>The Sun holds 99.86% of the solar system&rsquo;s mass.</p>
+        <p class="light">Its light reaches Earth in about 8 minutes.</p>
+      </div>
+    </section>
+
+    <section class="stop right" data-name="Mercury" style="--d:57.9">
+      <div class="slot" style="--size:46"><div class="planet mercury"></div></div>
+      <div class="info">
+        <h2>Mercury</h2>
+        <p class="dist">57.9 million km</p>
+        <p>A year on Mercury is only 88 Earth days.</p>
+        <p class="light">Sunlight takes about 3 minutes to get here.</p>
+      </div>
+    </section>
+
+    <section class="stop left" data-name="Venus" style="--d:108.2">
+      <div class="slot" style="--size:110"><div class="planet venus"></div></div>
+      <div class="info">
+        <h2>Venus</h2>
+        <p class="dist">108.2 million km</p>
+        <p>Venus is the hottest planet, about 465&nbsp;&deg;C.</p>
+        <p class="light">Sunlight takes about 6 minutes to get here.</p>
+      </div>
+    </section>
+
+    <section class="stop right" data-name="Earth" style="--d:149.6">
+      <div class="slot" style="--size:120">
+        <div class="planet earth"></div>
+        <div class="orbit"><span class="moon"></span></div>
+      </div>
+      <div class="info">
+        <h2>Earth</h2>
+        <p class="dist">149.6 million km</p>
+        <p>About 71% of Earth is covered in water.</p>
+        <p class="light">Sunlight takes about 8 minutes to get here.</p>
+      </div>
+    </section>
+
+    <section class="stop left" data-name="Mars" style="--d:227.9">
+      <div class="slot moons" style="--size:70">
+        <div class="planet mars"></div>
+        <!-- Phobos and Deimos -->
+        <div class="orbit" style="--w:165%;--t:5s"><span class="moon tiny"></span></div>
+        <div class="orbit" style="--w:215%;--t:12s"><span class="moon tiny"></span></div>
+      </div>
+      <div class="info">
+        <h2>Mars</h2>
+        <p class="dist">227.9 million km</p>
+        <p>Mars has the tallest volcano in the solar system.</p>
+        <p class="light">Sunlight takes about 13 minutes to get here.</p>
+      </div>
+    </section>
+
+    <div class="belt" id="belt" data-rocks="60" style="--d:330;--h:150"></div>
+    <section class="stop right" data-name="Asteroid Belt" style="--d:405">
+      <div class="info">
+        <h2>Asteroid Belt</h2>
+        <p class="dist">330 to 480 million km</p>
+        <p>The rocks are millions of kilometers apart, so it is mostly empty.</p>
+        <p class="light">Sunlight takes 18 to 27 minutes to get here.</p>
+      </div>
+    </section>
+
+    <section class="stop left" data-name="Jupiter" style="--d:778.5">
+      <div class="slot moons" style="--size:340">
+        <div class="planet jupiter"></div>
+        <!-- Io, Europa, Ganymede, Callisto -->
+        <div class="orbit" style="--w:118%;--t:3.5s"><span class="moon tiny"></span></div>
+        <div class="orbit" style="--w:130%;--t:7s"><span class="moon tiny"></span></div>
+        <div class="orbit" style="--w:144%;--t:14s"><span class="moon tiny"></span></div>
+        <div class="orbit" style="--w:160%;--t:33s"><span class="moon tiny"></span></div>
+      </div>
+      <div class="info">
+        <h2>Jupiter</h2>
+        <p class="dist">778.5 million km</p>
+        <p>More than 1,300 Earths could fit inside Jupiter.</p>
+        <p class="light">Sunlight takes about 43 minutes to get here.</p>
+      </div>
+    </section>
+
+    <section class="stop right" data-name="Saturn" style="--d:1433.5">
+      <div class="slot ringed" style="--size:420"><div class="planet saturn"></div></div>
+      <div class="info">
+        <h2>Saturn</h2>
+        <p class="dist">1,433.5 million km</p>
+        <p>Saturn is lighter than water. It would float in a big enough bathtub.</p>
+        <p class="light">Sunlight takes about 80 minutes to get here.</p>
+      </div>
+    </section>
+
+    <section class="stop left" data-name="Uranus" style="--d:2872.5">
+      <div class="slot uranus-slot" style="--size:200"><div class="planet uranus"></div></div>
+      <div class="info">
+        <h2>Uranus</h2>
+        <p class="dist">2,872.5 million km</p>
+        <p>Uranus spins on its side.</p>
+        <p class="light">Sunlight takes about 2 hours 40 minutes to get here.</p>
+      </div>
+    </section>
+
+    <section class="stop right" data-name="Neptune" style="--d:4495.1">
+      <div class="slot" style="--size:190"><div class="planet neptune"></div></div>
+      <div class="info">
+        <h2>Neptune</h2>
+        <p class="dist">4,495.1 million km</p>
+        <p>Neptune has the fastest winds in the solar system.</p>
+        <p class="light">Sunlight takes about 4 hours 10 minutes to get here.</p>
+      </div>
+    </section>
+
+    <!-- Kuiper Belt: icy rocks between Neptune and Pluto -->
+    <div class="belt icy" id="kuiper" data-rocks="110" style="--d:4700;--h:1150"></div>
+
+    <section class="stop left" data-name="Pluto" style="--d:5906">
+      <div class="slot" style="--size:56"><div class="planet pluto"></div></div>
+      <div class="info">
+        <h2>Pluto</h2>
+        <p class="dist">About 5,906 million km</p>
+        <p>Pluto is a dwarf planet with a heart-shaped region.</p>
+        <p class="light">Sunlight takes about 5 hours 28 minutes to get here.</p>
+      </div>
+    </section>
+
+    <!-- Secrets: hover (or tab to) these -->
+    <div class="secret hover" data-secret tabindex="0" style="--d:0;--dp:76;--x:72%">Nobody scrolls this far. (Keep going.)</div>
+    <div class="secret hover" data-secret tabindex="0" style="--d:90;--dp:170;--x:56%">The treasure is not here. Try the bottom corner.</div>
+    <div class="secret hover" data-secret tabindex="0" style="--d:285;--x:12%">Mars has two moons. Earth has one.</div>
+    <div class="secret hover" data-secret tabindex="0" style="--d:930;--x:40%">Are we there yet? Saturn is still 503 million km away.</div>
+    <div class="secret hover" data-secret tabindex="0" style="--d:2153;--x:40%">Halfway to Uranus. Nothing is here. That is the point.</div>
+
+    <!-- Secrets: click these -->
+    <button class="secret click" data-secret type="button" data-after="Venus spins backwards. Now you know." style="--d:150;--dp:185;--x:12%">Do not click this.</button>
+    <button class="secret click" data-secret type="button" data-after="Do not ask again." style="--d:1100;--x:58%">Are we there yet?</button>
+    <button class="secret click" data-secret type="button" data-after="There is not much room for it." style="--d:3300;--x:55%">Want to hear a joke about space?</button>
+
+    <!-- Secrets: a message pops up when you scroll past these points -->
+    <div class="trigger" data-secret data-msg="You just passed the only planet with pizza." style="--d:185"></div>
+    <div class="trigger" data-secret data-msg="Saturn to Uranus is farther than the Sun to Saturn. Space is rude." style="--d:1650"></div>
+    <div class="trigger" data-secret data-msg="You are in the Kuiper Belt, a region full of icy leftovers." style="--d:4700"></div>
+
+    <!-- Secret: the treasure -->
+    <button class="gold-star" data-secret data-msg="Here is your reward: a gold star." type="button" aria-label="Collect the gold star" style="--d:5750;--x:86%">&#9733;</button>
+
+    <!-- The end -->
+    <div id="end">
+      <p class="surprise">SURPRISE!</p>
+      <p id="the-end">You made it to the end. Congratulations.</p>
+      <p id="end-count">You found <strong id="end-found">0</strong> of <span id="end-total">12</span> secrets.</p>
+      <p id="hints"></p>
+      <p id="perfect">You found every secret. Congratulations (this time, not crossed out).</p>
+      <button id="back-to-sun" type="button">Back to the Sun</button>
+    </div>
+
+  </main>
+
+  <div id="toast"></div>
+
+</body>
+</html>

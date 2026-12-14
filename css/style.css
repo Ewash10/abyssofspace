@@ -1,0 +1,439 @@
+/* Abyss of Space: Solar System Edition
+   Same cream boxes and dashed red secrets as the original page. */
+
+:root {
+  --s: 3.4px;      /* pixels of scrolling per million km (distances are to scale) */
+  --start: 800px;  /* where the Sun sits from the top of the page */
+  --k: 1;          /* planet size multiplier, smaller on phones */
+  --ink: #3b2f2f;
+  --cream: #fffbe8;
+  --blush: #ffe4e1;
+  --red: #8b0000;
+  --gold: #f4c430;
+  --ice: #1f4e79;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #f3ecd8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.5;
+  background: #04050d url("../../images/space.jpg") center / cover fixed;
+}
+
+#journey {
+  position: relative;
+  height: calc(5906 * var(--s) + var(--start) + 1000px);
+  overflow-x: clip;
+}
+
+/* ---------- Star field (behind everything) ---------- */
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ---------- Trip computer: a thin bar across the top ---------- */
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 24px;
+  padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+  background: var(--cream);
+  color: var(--ink);
+  border-bottom: 3px solid var(--ink);
+  font-size: 15px;
+}
+
+#hud .hud-title { text-decoration: underline; }
+#hud a { margin-left: auto; color: var(--red); font-style: italic; }
+#hud-star { display: none; color: var(--gold); }
+#hud.has-star #hud-star { display: inline; }
+
+/* ---------- Intro ---------- */
+#title-box,
+#scale-note {
+  position: absolute;
+  left: 50px;
+  width: 520px;
+  max-width: calc(100vw - 100px);
+  color: var(--ink);
+}
+
+#title-box {
+  top: 70px;
+  padding: 20px;
+  border: 4px solid var(--ink);
+  background: var(--cream);
+  text-align: center;
+}
+
+#title-box h1 { margin: 0; font-size: 32px; text-decoration: underline; }
+#title-box p { margin: 8px 0 0; }
+#title-box .small { font-size: 15px; font-style: italic; }
+.highlight { color: #c0392b; font-weight: bold; }
+
+#scale-note {
+  top: 350px;
+  padding: 14px 18px;
+  border: 2px dashed var(--red);
+  background: var(--blush);
+  font-size: 16px;
+  font-style: italic;
+}
+
+/* ---------- One stop per planet ---------- */
+.stop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--d) * var(--s) + var(--start));
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  padding: 0 7vw;
+}
+
+.stop.right { flex-direction: row-reverse; }
+
+.slot {
+  position: relative;
+  flex: none;
+  width: calc(var(--size) * var(--k) * 1px);
+  display: grid;
+  place-items: center;
+}
+
+.sun .slot { margin-left: calc(-7vw - var(--size) * var(--k) * 0.5px); } /* half off-screen */
+
+.info {
+  width: min(400px, 32vw);
+  padding: 20px 24px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35);
+}
+
+.info h2 { margin: 0; font-size: 30px; text-decoration: underline; }
+.info p { margin: 8px 0 0; }
+.info .dist { margin-top: 2px; font-size: 15px; font-style: italic; color: var(--red); }
+.info .light { font-size: 15px; color: var(--ice); }
+
+/* ---------- Planets (all drawn with CSS) ---------- */
+.planet {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset -12px -8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.sun-body {
+  /* three sunspots on top of the glow */
+  background:
+    radial-gradient(circle at 38% 42%, rgba(150, 60, 0, 0.55) 0 3.5%, transparent 4.5%),
+    radial-gradient(circle at 63% 62%, rgba(150, 60, 0, 0.5) 0 2.5%, transparent 3.5%),
+    radial-gradient(circle at 58% 28%, rgba(150, 60, 0, 0.45) 0 2%, transparent 3%),
+    radial-gradient(circle, #fff7c9, #ffd94d 35%, #ff9f1a 65%, #ff6a00);
+  box-shadow: 0 0 120px 40px rgba(255, 160, 40, 0.4);
+}
+
+.mercury { background: radial-gradient(circle at 32% 30%, #d3cdc5, #9b948b 45%, #5e5851); }
+.venus   { background: radial-gradient(circle at 30% 28%, #f6e0b4, #d9a85c 55%, #8f5f25); }
+.mars    { background: radial-gradient(circle at 30% 28%, #e3774d, #b5421c 60%, #6d230d); }
+.neptune { background: radial-gradient(circle at 30% 28%, #719dff, #2748c9 55%, #101f6b); }
+.uranus  { background: radial-gradient(circle at 30% 28%, #d8fbfc, #8fdadf 55%, #3a8d96); }
+.pluto   { background: radial-gradient(circle at 30% 28%, #ead6be, #b89a7c 55%, #6e5846); }
+
+.earth {
+  background:
+    radial-gradient(ellipse at 30% 40%, #3f9a52 0 14%, transparent 15%),
+    radial-gradient(ellipse at 64% 56%, #4aa35c 0 19%, transparent 20%),
+    radial-gradient(circle at 30% 28%, #62b4ff, #1d63c9 60%, #0b2f6b);
+}
+
+.jupiter {
+  background:
+    radial-gradient(ellipse at 66% 66%, #b5472b 0 8%, transparent 9%),
+    repeating-linear-gradient(180deg, #d8b58c 0 7%, #a9743f 7% 12%, #ecd9b8 12% 20%, #b98450 20% 25%, #e3c7a0 25% 32%);
+}
+
+.saturn {
+  width: 60%;
+  background: repeating-linear-gradient(180deg, #e9d6a6 0 12%, #c9a76c 12% 22%, #ecd9aa 22% 34%);
+}
+
+/* Saturn's ring: one copy behind the planet, one copy (bottom half only) in front */
+.ringed::before,
+.ringed::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 36%;
+  width: 100%;
+  height: 28%;
+  border: 12px solid rgba(210, 185, 130, 0.9);
+  border-radius: 50%;
+  transform: rotate(-14deg);
+}
+
+.ringed::before { z-index: -1; }
+.ringed::after { clip-path: inset(50% 0 0 0); }
+
+.uranus { width: 70%; }
+
+.uranus-slot::before {
+  content: "";
+  position: absolute;
+  left: 30%;
+  top: -22%;
+  width: 40%;
+  height: 144%;
+  border: 4px solid #cdf3f5;
+  border-radius: 50%;
+  transform: rotate(8deg);
+  z-index: -1;
+}
+
+/* Moons: an orbit is an invisible circle that spins, with the moon at its top.
+   --w is the size of the orbit, --t is how long one trip takes. */
+.orbit {
+  --w: 190%;
+  --t: 18s;
+  position: absolute;
+  width: var(--w);
+  aspect-ratio: 1;
+  left: calc(50% - var(--w) / 2);
+  top: calc(50% - var(--w) / 2);
+  animation: spin var(--t) linear infinite;
+}
+
+.moons .orbit { z-index: -1; } /* moons slip behind the text box instead of covering it */
+
+.moon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #f1efe9, #a9a69f 60%, #5d5a54);
+}
+
+.moon.tiny { width: 8px; height: 8px; margin-left: -4px; }
+
+/* ---------- Asteroid belt and Kuiper Belt (rocks are added by main.js) ---------- */
+.belt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--d) * var(--s) + var(--start));
+  height: calc(var(--h) * var(--s));
+  overflow: hidden;
+}
+
+.belt i {
+  position: absolute;
+  background: #8a7f70;
+  border-radius: 45%;
+}
+
+.belt.icy i { background: #a9c4d6; opacity: 0.8; }
+
+/* ---------- Comets (added by main.js now and then) ---------- */
+.comet {
+  position: fixed;
+  z-index: 1;
+  width: 150px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9));
+  rotate: var(--r);
+  pointer-events: none;
+  animation: fly 1.6s ease-out forwards;
+}
+
+.comet::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 3px rgba(190, 220, 255, 0.9);
+}
+
+/* ---------- Secrets ---------- */
+.secret {
+  z-index: 3;
+  position: absolute;
+  top: calc(var(--d) * var(--s) + var(--start));
+  left: var(--x);
+  width: min(260px, 80vw);
+  padding: 15px;
+  border: 2px dashed var(--red);
+  background: var(--blush);
+  color: var(--ink);
+  font: italic 16px/1.45 Georgia, "Times New Roman", serif;
+  text-align: left;
+  opacity: 0.6;
+}
+
+.secret:hover,
+.secret:focus-visible,
+.secret.found { opacity: 1; }
+
+.secret.found { border-style: solid; }
+button.secret { cursor: pointer; }
+
+.trigger {
+  position: absolute;
+  top: calc(var(--d) * var(--s) + var(--start));
+  height: 80px;
+  width: 1px;
+}
+
+.gold-star {
+  z-index: 3;
+  position: absolute;
+  top: calc(var(--d) * var(--s) + var(--start));
+  left: min(var(--x), calc(100vw - 100px));
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 68px;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 0 18px rgba(244, 196, 48, 0.8);
+  cursor: pointer;
+}
+
+.gold-star.found { opacity: 0.35; }
+
+/* ---------- The end ---------- */
+#end {
+  position: absolute;
+  right: 40px;
+  bottom: 70px;
+  max-width: 560px;
+  text-align: right;
+}
+
+.surprise {
+  margin: 0 0 20px;
+  color: red;
+  font: bold 40px Impact, "Arial Black", sans-serif;
+}
+
+#the-end { margin: 0; font-size: 24px; text-decoration: line-through; }
+#end-count { margin: 14px 0 0; }
+#hints { margin: 4px 0 0; font-size: 15px; font-style: italic; }
+#hints:empty { display: none; }
+
+#perfect {
+  display: none;
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 3px solid var(--gold);
+}
+
+#end.perfect #perfect { display: block; }
+
+#back-to-sun {
+  margin-top: 18px;
+  padding: 10px 18px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  font: bold 16px Georgia, "Times New Roman", serif;
+  cursor: pointer;
+}
+
+#back-to-sun:hover,
+#back-to-sun:focus-visible { background: var(--gold); }
+
+/* ---------- Pop-up message ---------- */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 10;
+  width: min(520px, 90vw);
+  padding: 14px 20px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 3px dashed var(--red);
+  font-style: italic;
+  text-align: center;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+#toast.show { opacity: 1; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fly {
+  from { opacity: 1; translate: 0 0; }
+  to { opacity: 0; translate: var(--dx) var(--dy); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit { animation: none; }
+}
+
+/* ---------- Medium screens: a little more room between planets so boxes do not touch ---------- */
+@media (min-width: 761px) and (max-width: 1300px) {
+  :root { --s: 4.4px; }
+  .info { width: min(400px, 30vw); padding: 14px 18px; font-size: 16px; }
+  .info h2 { font-size: 26px; }
+  .info p { margin-top: 4px; }
+  .info .dist, .info .light { font-size: 14px; }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  :root { --s: 5px; }
+}
+
+/* ---------- Phones: stack each planet above its box ---------- */
+@media (max-width: 760px) {
+  :root { --s: 6px; --k: 0.55; --start: 900px; }
+
+  #hud { font-size: 12px; gap: 0 12px; padding-top: 6px; padding-bottom: 6px; }
+  #hud a { margin-left: 0; }
+  #title-box, #scale-note { left: 16px; max-width: calc(100vw - 32px); }
+  #title-box { top: 100px; }
+  #title-box h1 { font-size: 26px; }
+  #scale-note { top: 430px; }
+  .stop, .stop.right { flex-direction: column; gap: 16px; padding: 0 6vw; }
+  .sun .slot { margin-left: 0; }
+  .info { width: 100%; }
+  .info { padding: 12px 16px; font-size: 16px; }
+  .info h2 { font-size: 24px; }
+  .info p { margin-top: 4px; }
+  .info .dist, .info .light { font-size: 13px; }
+  /* secrets sit in the gaps between planets; --dp is their spot on phones */
+  .secret { left: 6vw; top: calc(var(--dp, var(--d)) * var(--s) + var(--start)); }
+  #end { right: 16px; }
+}
